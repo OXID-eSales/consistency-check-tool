@@ -52,8 +52,8 @@ final class WebPImageUsageCheckerTest extends TestCase
             ->with($imageDataTypeStub, $usedImageCollectionStub)
             ->willReturn(false);
 
-        $configMock = $this->createStub(Config::class);
-        $configMock->method('getConfigParam')->with('blConvertImagesToWebP')->willReturn(false);
+        $configMock = $this->createMock(Config::class);
+        $configMock->expects($this->once())->method('getConfigParam')->with('blConvertImagesToWebP')->willReturn(false);
 
         $sut = $this->getSut(
             originalChecker: $imageUsageCheckerMock,
@@ -78,14 +78,14 @@ final class WebPImageUsageCheckerTest extends TestCase
 
         $usedImageCollectionStub = $this->createStub(ImageCollectionInterface::class);
 
-        $originalChecker = $this->createMock(ImageUsageCheckerInterface::class);
+        $originalChecker = $this->createStub(ImageUsageCheckerInterface::class);
         $originalChecker->method('isUsed')
             ->willReturnCallback(function (ImageDataTypeInterface $image) use ($baseName) {
                 return $image->getImageName() === $baseName;
             });
 
-        $configMock = $this->createStub(Config::class);
-        $configMock->method('getConfigParam')->with('blConvertImagesToWebP')->willReturn(true);
+        $configMock = $this->createMock(Config::class);
+        $configMock->expects($this->once())->method('getConfigParam')->with('blConvertImagesToWebP')->willReturn(true);
 
         $sut = $this->getSut(
             originalChecker: $originalChecker,

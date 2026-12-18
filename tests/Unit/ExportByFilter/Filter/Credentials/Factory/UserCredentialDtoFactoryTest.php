@@ -28,8 +28,14 @@ final class UserCredentialDtoFactoryTest extends TestCase
         $expectedScheme = uniqid();
 
         $passwordHashAnalyzerMock = $this->createMock(PasswordHashAnalyzerInterface::class);
-        $passwordHashAnalyzerMock->method('getStatus')->with($passwordHash)->willReturn($expectedStatus);
-        $passwordHashAnalyzerMock->method('getAlgorithm')->with($passwordHash)->willReturn($expectedScheme);
+        $passwordHashAnalyzerMock->expects($this->once())
+            ->method('getStatus')
+            ->with($passwordHash)
+            ->willReturn($expectedStatus);
+        $passwordHashAnalyzerMock->expects($this->once())
+            ->method('getAlgorithm')
+            ->with($passwordHash)
+            ->willReturn($expectedScheme);
 
         $expectedActive = (bool)rand(0, 1);
         $data = [

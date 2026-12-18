@@ -51,12 +51,12 @@ final class CsvExportReaderServiceTest extends TestCase
             ->willReturn($readerIterator);
 
         $readerFactoryMock = $this->createMock(CsvReaderFactoryInterface::class);
-        $readerFactoryMock->method('create')
+        $readerFactoryMock->expects($this->once())->method('create')
             ->with($absolutePath)
             ->willReturn($readerMock);
 
         $pathResolverMock = $this->createMock(PathResolverInterface::class);
-        $pathResolverMock->method('getAbsolutePath')
+        $pathResolverMock->expects($this->once())->method('getAbsolutePath')
             ->with($filePath)
             ->willReturn($absolutePath);
 
@@ -85,11 +85,17 @@ final class CsvExportReaderServiceTest extends TestCase
             'getDtoFactory' => $this->createStub(DtoFactoryInterface::class),
         ]);
 
-        $readerFactoryStub = $this->createStub(CsvReaderFactoryInterface::class);
-        $readerFactoryStub->method('create')->with($absolutePath)->willThrowException($exception);
+        $readerFactoryStub = $this->createMock(CsvReaderFactoryInterface::class);
+        $readerFactoryStub->expects($this->once())
+            ->method('create')
+            ->with($absolutePath)
+            ->willThrowException($exception);
 
-        $pathResolverStub = $this->createStub(PathResolverInterface::class);
-        $pathResolverStub->method('getAbsolutePath')->with($filePath)->willReturn($absolutePath);
+        $pathResolverStub = $this->createMock(PathResolverInterface::class);
+        $pathResolverStub->expects($this->once())
+            ->method('getAbsolutePath')
+            ->with($filePath)
+            ->willReturn($absolutePath);
 
         $sut = $this->getSut(
             pathResolver: $pathResolverStub,

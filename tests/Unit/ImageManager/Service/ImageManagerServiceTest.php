@@ -23,7 +23,7 @@ class ImageManagerServiceTest extends TestCase
     #[Test]
     public function itPerformsDryRunMoveSuccessfully(): void
     {
-        $imageCollectionSpy = $this->createMock(ImageCollectionInterface::class);
+        $imageCollectionSpy = $this->createStub(ImageCollectionInterface::class);
         $imageCollectionSpy
             ->method('getAll')
             ->willReturn([
@@ -40,7 +40,7 @@ class ImageManagerServiceTest extends TestCase
 
         $loggerSpy = $this->createMock(PsrLoggerInterface::class);
         $loggerSpy
-            ->method('info')
+            ->expects($this->once())->method('info')
             ->with($this->stringContains('[DRY-RUN] Move'));
 
         $sut = $this->getSut(
@@ -56,7 +56,7 @@ class ImageManagerServiceTest extends TestCase
     #[Test]
     public function itPerformsDryRunDeleteSuccessfully(): void
     {
-        $imageCollectionSpy = $this->createMock(ImageCollectionInterface::class);
+        $imageCollectionSpy = $this->createStub(ImageCollectionInterface::class);
         $imageCollectionSpy
             ->method('getAll')
             ->willReturn([
@@ -70,7 +70,7 @@ class ImageManagerServiceTest extends TestCase
 
         $loggerSpy = $this->createMock(PsrLoggerInterface::class);
         $loggerSpy
-            ->method('info')
+            ->expects($this->once())->method('info')
             ->with($this->stringContains('[DRY-RUN] Delete'));
 
         $sut = $this->getSut(
@@ -89,7 +89,7 @@ class ImageManagerServiceTest extends TestCase
         $destination = uniqid();
         $imageMock = $this->createImageStub(uniqid(), $imageName = uniqid(), $sourcePath = uniqid());
 
-        $imageCollectionStub = $this->createMock(ImageCollectionInterface::class);
+        $imageCollectionStub = $this->createStub(ImageCollectionInterface::class);
         $imageCollectionStub
             ->method('getAll')
             ->willReturn([
@@ -138,7 +138,7 @@ class ImageManagerServiceTest extends TestCase
             directory: $directory = uniqid()
         );
 
-        $imageCollectionStub = $this->createMock(ImageCollectionInterface::class);
+        $imageCollectionStub = $this->createStub(ImageCollectionInterface::class);
         $imageCollectionStub
             ->method('getAll')
             ->willReturn([
@@ -173,20 +173,20 @@ class ImageManagerServiceTest extends TestCase
     public function itLogsErrorWhenMoveFails(): void
     {
         $imageStub = $this->createImageStub();
-        $imageCollectionStub = $this->createMock(ImageCollectionInterface::class);
+        $imageCollectionStub = $this->createStub(ImageCollectionInterface::class);
         $imageCollectionStub
             ->method('getAll')
             ->willReturn([
                 uniqid() => $imageStub
             ]);
 
-        $imageHandlerSpy = $this->createMock(ImageHandlerInterface::class);
+        $imageHandlerSpy = $this->createStub(ImageHandlerInterface::class);
         $imageHandlerSpy->method('copy')
             ->willThrowException(new \Exception());
 
         $loggerSpy = $this->createMock(PsrLoggerInterface::class);
         $loggerSpy
-            ->method('error')
+            ->expects($this->once())->method('error')
             ->with($this->stringStartsWith('Failed to move image:'));
 
         $sut = $this->getSut(
@@ -202,7 +202,7 @@ class ImageManagerServiceTest extends TestCase
     #[Test]
     public function itHandlesNoImagesToMoveSuccessfully(): void
     {
-        $imageCollectionStub = $this->createMock(ImageCollectionInterface::class);
+        $imageCollectionStub = $this->createStub(ImageCollectionInterface::class);
         $imageCollectionStub->method('getAll')->willReturn([]);
 
         $sut = $this->getSut();
@@ -219,7 +219,7 @@ class ImageManagerServiceTest extends TestCase
         $fileName = uniqid();
 
         $imageMock = $this->createImageStub(imageName: $fileName, directory: $sourcePath);
-        $imageCollectionStub = $this->createMock(ImageCollectionInterface::class);
+        $imageCollectionStub = $this->createStub(ImageCollectionInterface::class);
         $imageCollectionStub
             ->method('getAll')
             ->willReturn([
@@ -234,7 +234,7 @@ class ImageManagerServiceTest extends TestCase
 
         $loggerSpy = $this->createMock(PsrLoggerInterface::class);
         $loggerSpy
-            ->method('error')
+            ->expects($this->once())->method('error')
             ->with($this->stringContains('Failed to delete image'));
 
         $sut = $this->getSut(
@@ -250,7 +250,7 @@ class ImageManagerServiceTest extends TestCase
     #[Test]
     public function itHandlesNoImagesToDeleteSuccessfully(): void
     {
-        $imageCollectionStub = $this->createMock(ImageCollectionInterface::class);
+        $imageCollectionStub = $this->createStub(ImageCollectionInterface::class);
         $imageCollectionStub->method('getAll')->willReturn([]);
 
         $sut = $this->getSut();
@@ -267,7 +267,7 @@ class ImageManagerServiceTest extends TestCase
         $fileName = uniqid();
 
         $imageMock = $this->createImageStub(imageName: $fileName, directory: $sourcePath);
-        $imageCollectionStub = $this->createMock(ImageCollectionInterface::class);
+        $imageCollectionStub = $this->createStub(ImageCollectionInterface::class);
         $imageCollectionStub
             ->method('getAll')
             ->willReturn([
@@ -281,7 +281,7 @@ class ImageManagerServiceTest extends TestCase
 
         $loggerSpy = $this->createMock(PsrLoggerInterface::class);
         $loggerSpy
-            ->method('info')
+            ->expects($this->once())->method('info')
             ->with(self::stringContains('Deleted image:'));
 
         $sut = $this->getSut(

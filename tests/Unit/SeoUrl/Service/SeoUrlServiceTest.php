@@ -41,7 +41,7 @@ final class SeoUrlServiceTest extends TestCase
         $suffix = uniqid();
 
         $repositoryMock = $this->createMock(SeoUrlRepositoryInterface::class);
-        $repositoryMock->method('findDuplicateUrls')->with($suffix)->willReturn([$dtoStub]);
+        $repositoryMock->expects($this->once())->method('findDuplicateUrls')->with($suffix)->willReturn([$dtoStub]);
 
         $configStub = $this->createConfiguredStub(Config::class, [
             'getConfigParam' => $suffix,
@@ -60,7 +60,7 @@ final class SeoUrlServiceTest extends TestCase
         $suffix = uniqid();
 
         $repositoryMock = $this->createMock(SeoUrlRepositoryInterface::class);
-        $repositoryMock->method('findDuplicateUrls')->with($suffix)->willReturn([$dtoStub]);
+        $repositoryMock->expects($this->once())->method('findDuplicateUrls')->with($suffix)->willReturn([$dtoStub]);
 
         $sut = $this->getSut(repositoryStub: $repositoryMock);
         $result = $sut->findDuplicateUrls($suffix);
@@ -74,7 +74,7 @@ final class SeoUrlServiceTest extends TestCase
         $dtoStub = $this->createStub(SeoUrlDtoInterface::class);
 
         $repositoryMock = $this->createMock(SeoUrlRepositoryInterface::class);
-        $repositoryMock->method('findDuplicateUrls')->with('oxid')->willReturn([$dtoStub]);
+        $repositoryMock->expects($this->once())->method('findDuplicateUrls')->with('oxid')->willReturn([$dtoStub]);
 
         $configStub = $this->createConfiguredStub(Config::class, [
             'getConfigParam' => null,
@@ -93,7 +93,10 @@ final class SeoUrlServiceTest extends TestCase
         $configSuffix = uniqid();
 
         $repositoryMock = $this->createMock(SeoUrlRepositoryInterface::class);
-        $repositoryMock->method('findDuplicateUrls')->with($configSuffix)->willReturn([$dtoStub]);
+        $repositoryMock->expects($this->once())
+            ->method('findDuplicateUrls')
+            ->with($configSuffix)
+            ->willReturn([$dtoStub]);
 
         $configStub = $this->createConfiguredStub(Config::class, [
             'getConfigParam' => $configSuffix,
@@ -111,7 +114,7 @@ final class SeoUrlServiceTest extends TestCase
         $dtoStub = $this->createStub(SeoUrlDtoInterface::class);
 
         $repositoryMock = $this->createMock(SeoUrlRepositoryInterface::class);
-        $repositoryMock->method('findDuplicateUrls')->with('oxid')->willReturn([$dtoStub]);
+        $repositoryMock->expects($this->once())->method('findDuplicateUrls')->with('oxid')->willReturn([$dtoStub]);
 
         $configStub = $this->createConfiguredStub(Config::class, [
             'getConfigParam' => '',
@@ -147,7 +150,7 @@ final class SeoUrlServiceTest extends TestCase
         $deletedCount = rand(1, 100);
 
         $repositoryMock = $this->createMock(SeoUrlRepositoryInterface::class);
-        $repositoryMock->method('deleteUrls')->with($seoUrlDtos)->willReturn($deletedCount);
+        $repositoryMock->expects($this->once())->method('deleteUrls')->with($seoUrlDtos)->willReturn($deletedCount);
 
         $sut = $this->getSut(repositoryStub: $repositoryMock);
         $result = $sut->deleteUrls($seoUrlDtos);

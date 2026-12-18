@@ -41,7 +41,7 @@ class ImageDatabaseRepositoryTest extends IntegrationTestCase
 
         $image1Stub = $this->createStub(ImageDataTypeInterface::class);
         $image2Stub = $this->createStub(ImageDataTypeInterface::class);
-        $imageDataTypeFactoryMock = $this->createMock(ImageDataTypeFactoryInterface::class);
+        $imageDataTypeFactoryMock = $this->createStub(ImageDataTypeFactoryInterface::class);
         $imageDataTypeFactoryMock
             ->method('createFromFileDetails')
             ->willReturnMap([

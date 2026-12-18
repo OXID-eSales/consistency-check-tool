@@ -31,12 +31,12 @@ class ImageDirectoryRepositoryTest extends TestCase
 
         $fileSystemUtilsMock = $this->createMock(FileSystemUtilsInterface::class);
         $fileSystemUtilsMock
-            ->method('directoryExists')
+            ->expects($this->once())->method('directoryExists')
             ->with($directoryPath)
             ->willReturn(true);
 
         $fileSystemUtilsMock
-            ->method('getFilesInDirectory')
+            ->expects($this->once())->method('getFilesInDirectory')
             ->with($directoryPath)
             ->willReturn($fileNames);
 
@@ -84,7 +84,7 @@ class ImageDirectoryRepositoryTest extends TestCase
 
         $fileSystemUtilsMock = $this->createMock(FileSystemUtilsInterface::class);
         $fileSystemUtilsMock
-            ->method('directoryExists')
+            ->expects($this->once())->method('directoryExists')
             ->with($directoryPath)
             ->willReturn(false);
 

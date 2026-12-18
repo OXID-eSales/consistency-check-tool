@@ -25,7 +25,7 @@ final class MonologConfigurationFactoryTest extends TestCase
         $absoluteLogFilePath = uniqid();
 
         $pathResolverMock = $this->createMock(PathResolverInterface::class);
-        $pathResolverMock->method('getAbsolutePath')
+        $pathResolverMock->expects($this->once())->method('getAbsolutePath')
             ->with($logFilePath)
             ->willReturn($absoluteLogFilePath);
 

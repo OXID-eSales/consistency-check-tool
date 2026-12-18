@@ -37,7 +37,7 @@ final class FileLogReaderTest extends TestCase
             ->at($this->fileSystem);
 
         $pathResolverMock = $this->createMock(PathResolverInterface::class);
-        $pathResolverMock->method('getAbsolutePath')
+        $pathResolverMock->expects($this->once())->method('getAbsolutePath')
             ->with($logFilePath)
             ->willReturn($file->url());
 
@@ -57,7 +57,7 @@ final class FileLogReaderTest extends TestCase
         $absolutePath = $this->fileSystem->url() . '/' . uniqid();
 
         $pathResolverMock = $this->createMock(PathResolverInterface::class);
-        $pathResolverMock->method('getAbsolutePath')
+        $pathResolverMock->expects($this->once())->method('getAbsolutePath')
             ->with($logFilePath)
             ->willReturn($absolutePath);
 
@@ -77,7 +77,7 @@ final class FileLogReaderTest extends TestCase
             ->at($this->fileSystem);
 
         $pathResolverMock = $this->createMock(PathResolverInterface::class);
-        $pathResolverMock->method('getAbsolutePath')
+        $pathResolverMock->expects($this->once())->method('getAbsolutePath')
             ->with($logFilePath)
             ->willReturn($file->url());
 

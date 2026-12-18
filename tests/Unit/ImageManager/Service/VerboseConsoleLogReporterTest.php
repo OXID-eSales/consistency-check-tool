@@ -42,7 +42,7 @@ final class VerboseConsoleLogReporterTest extends TestCase
         $logReaderStub = $this->createStub(LogReaderInterface::class);
         $logReaderStub->method('readLines')->willReturn([]);
 
-        $formatterMock = $this->createMock(MessageFormatterServiceInterface::class);
+        $formatterMock = $this->createStub(MessageFormatterServiceInterface::class);
         $formatterMock->method('formatInfo')->willReturnCallback(fn($msg) => "[INFO] $msg");
         $formatterMock->method('formatComment')->willReturnCallback(fn($msg) => "[COMMENT] $msg");
 
@@ -66,7 +66,7 @@ final class VerboseConsoleLogReporterTest extends TestCase
             $expectedLine2 = uniqid(),
         ]);
 
-        $formatterMock = $this->createMock(MessageFormatterServiceInterface::class);
+        $formatterMock = $this->createStub(MessageFormatterServiceInterface::class);
         $formatterMock->method('formatInfo')->willReturnCallback(fn($msg) => "[INFO] $msg");
 
         $output = new BufferedOutput(OutputInterface::VERBOSITY_VERBOSE);

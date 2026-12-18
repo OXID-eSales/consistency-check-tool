@@ -34,7 +34,7 @@ class ExportFileNameGeneratorTest extends TestCase
         $absoluteExportDirectoryPath = $this->fileSystem->url();
 
         $pathResolverMock = $this->createMock(PathResolverInterface::class);
-        $pathResolverMock->method('getAbsolutePath')
+        $pathResolverMock->expects($this->once())->method('getAbsolutePath')
             ->with($exportDirectoryPath)
             ->willReturn($absoluteExportDirectoryPath);
 
@@ -62,7 +62,7 @@ class ExportFileNameGeneratorTest extends TestCase
         $absoluteExportDirectoryPath = $this->fileSystem->url() . '/' . uniqid();
 
         $pathResolverMock = $this->createMock(PathResolverInterface::class);
-        $pathResolverMock->method('getAbsolutePath')
+        $pathResolverMock->expects($this->once())->method('getAbsolutePath')
             ->with($exportDirectoryPath)
             ->willReturn($absoluteExportDirectoryPath);
 
