@@ -8,10 +8,10 @@ on:
       - 'b-7.7.x*'
 
 jobs:
-  module_php85_mysql_84:
+  php84_mysql80:
     uses: oxid-eSales/github-actions/.github/workflows/universal_workflow_light.yaml@v5
     with:
-      testplan: '~/defaults/7.7.x.yaml,~/defaults/php8.5_mysql8.4_only.yaml,~/consistency-check-tool.yaml'
+      testplan: '~/defaults/7.7.x.yaml,~/defaults/php8.4_mysql8.0_only.yaml,~/consistency-check-tool.yaml'
       runs_on: '"ubuntu-latest"'
       defaults: 'v5'
       plan_folder: '.github/oxid-esales'

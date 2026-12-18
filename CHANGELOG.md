@@ -7,7 +7,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ## [3.2.0] - Unreleased
 
 ### Added
+- Support for PHP 8.6
 - Console command `oe:consistency_check:check-product-seo-urls-without-context` to find fixed product SEO URLs saved for a category, vendor or manufacturer whose standard URL is missing that context
+
+### Changed
+- Update component to work with OXID eShop 7.7
+
+### Removed
+- Support for PHP 8.3
 
 ## [3.1.0] - 2026-10-20
 
@@ -91,6 +98,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ## [1.0.0-rc.1] - 2025-05-13
 - Initial release
 
+[3.2.0]: https://github.com/OXID-eSales/consistency-check-tool/compare/v3.1.0...b-7.7.x
 [3.1.0]: https://github.com/OXID-eSales/consistency-check-tool/compare/v3.0.1...v3.1.0
 [3.0.1]: https://github.com/OXID-eSales/consistency-check-tool/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/OXID-eSales/consistency-check-tool/compare/v2.0.2...v3.0.0
