@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 - Update component to work with OXID eShop 7.7
+- Updated `phpunit/phpunit` from `^11.4` to `^13.4` (dev dependency)
 
 ### Removed
 - Support for PHP 8.3

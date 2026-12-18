@@ -22,7 +22,7 @@
         "squizlabs/php_codesniffer": "^3.10",
         "phpmd/phpmd": "^2.15",
         "oxid-esales/oxideshop-ce": "dev-b-7.7.x",
-        "phpunit/phpunit": "^11.4",
+        "phpunit/phpunit": "^13.4",
         "mikey179/vfsstream": "~1.6.8"
     },
     "conflict": {
