@@ -33,8 +33,8 @@ class MoveUnusedImagesCommandTest extends TestCase
     public function itFailsWhenDestinationIsNotProvided(): void
     {
 
-        $formatterMock = $this->createStub(MessageFormatterServiceInterface::class);
-        $formatterMock
+        $formatterStub = $this->createStub(MessageFormatterServiceInterface::class);
+        $formatterStub
             ->method('formatError')
             ->willReturnCallback(function ($message, ...$args) {
                 return sprintf('<error>' . $message . '</error>', ...$args);
@@ -44,7 +44,7 @@ class MoveUnusedImagesCommandTest extends TestCase
         $postLoggerMock->expects($this->never())
             ->method('after');
 
-        $sut = $this->getSut(messageFormatter: $formatterMock, postCommandLogger: $postLoggerMock);
+        $sut = $this->getSut(messageFormatter: $formatterStub, postCommandLogger: $postLoggerMock);
         $commandTester = new CommandTester($sut);
         $commandTester->execute(['--destination' => '']);
 
@@ -56,13 +56,13 @@ class MoveUnusedImagesCommandTest extends TestCase
     public function itMovesUnusedImagesSuccessfully(): void
     {
         $entityStub = $this->createEntityStub($entityNameToFilter = uniqid());
-        $unusedImagesMock = $this->createStub(ImageCollectionInterface::class);
-        $unusedImagesMock->method('getAll')->willReturn([$this->createStub(ImageEntityInterface::class)]);
+        $unusedImagesStub = $this->createStub(ImageCollectionInterface::class);
+        $unusedImagesStub->method('getAll')->willReturn([$this->createStub(ImageEntityInterface::class)]);
 
         $imageCheckerServiceStub = $this->createStub(UnusedImageFinderServiceInterface::class);
         $imageCheckerServiceStub
             ->method('getUnusedImages')
-            ->willReturn($unusedImagesMock);
+            ->willReturn($unusedImagesStub);
 
         $imageManagerServiceMock = $this->createMock(ImageManagerServiceInterface::class);
         $imageManagerServiceMock
@@ -70,14 +70,14 @@ class MoveUnusedImagesCommandTest extends TestCase
             ->method('moveImages')
             ->willReturn(1);
 
-        $entityFilterServiceStub = $this->createMock(ImageEntityFilterServiceInterface::class);
-        $entityFilterServiceStub
+        $entityFilterServiceMock = $this->createMock(ImageEntityFilterServiceInterface::class);
+        $entityFilterServiceMock
             ->expects($this->once())->method('filterEntitiesByName')
             ->with([$entityStub], $entityNameToFilter)
             ->willReturn([$entityStub]);
 
-        $formatterMock = $this->createStub(MessageFormatterServiceInterface::class);
-        $formatterMock
+        $formatterStub = $this->createStub(MessageFormatterServiceInterface::class);
+        $formatterStub
             ->method('formatInfo')
             ->willReturnCallback(function ($message, ...$args) {
                 return sprintf('<info>' . $message . '</info>', ...$args);
@@ -87,8 +87,8 @@ class MoveUnusedImagesCommandTest extends TestCase
             entities: [$entityStub],
             imageCheckerService: $imageCheckerServiceStub,
             imageManagerService: $imageManagerServiceMock,
-            imageEntityFilter: $entityFilterServiceStub,
-            messageFormatter: $formatterMock,
+            imageEntityFilter: $entityFilterServiceMock,
+            messageFormatter: $formatterStub,
         );
 
         $tester = new CommandTester($sut);
@@ -104,25 +104,25 @@ class MoveUnusedImagesCommandTest extends TestCase
     public function itOutputsMessageWhenNoUnusedImagesFound(): void
     {
         $entityStub = $this->createEntityStub($entityNameToFilter = uniqid());
-        $unusedImagesMock = $this->createStub(ImageCollectionInterface::class);
-        $unusedImagesMock->method('getAll')->willReturn([]);
+        $unusedImagesStub = $this->createStub(ImageCollectionInterface::class);
+        $unusedImagesStub->method('getAll')->willReturn([]);
 
         $imageCheckerServiceStub = $this->createStub(UnusedImageFinderServiceInterface::class);
-        $imageCheckerServiceStub->method('getUnusedImages')->willReturn($unusedImagesMock);
+        $imageCheckerServiceStub->method('getUnusedImages')->willReturn($unusedImagesStub);
 
         $imageManagerServiceMock = $this->createMock(ImageManagerServiceInterface::class);
         $imageManagerServiceMock
             ->expects($this->never())
             ->method('moveImages');
 
-        $entityFilterServiceStub = $this->createMock(ImageEntityFilterServiceInterface::class);
-        $entityFilterServiceStub
+        $entityFilterServiceMock = $this->createMock(ImageEntityFilterServiceInterface::class);
+        $entityFilterServiceMock
             ->expects($this->once())->method('filterEntitiesByName')
             ->with([$entityStub], $entityNameToFilter)
             ->willReturn([$entityStub]);
 
-        $formatterMock = $this->createStub(MessageFormatterServiceInterface::class);
-        $formatterMock
+        $formatterStub = $this->createStub(MessageFormatterServiceInterface::class);
+        $formatterStub
             ->method('formatComment')
             ->willReturnCallback(function ($message, ...$args) {
                 return sprintf('<comment>' . $message . '</comment>', ...$args);
@@ -132,8 +132,8 @@ class MoveUnusedImagesCommandTest extends TestCase
             entities: [$entityStub],
             imageCheckerService: $imageCheckerServiceStub,
             imageManagerService: $imageManagerServiceMock,
-            imageEntityFilter: $entityFilterServiceStub,
-            messageFormatter: $formatterMock,
+            imageEntityFilter: $entityFilterServiceMock,
+            messageFormatter: $formatterStub,
         );
 
         $tester = new CommandTester($sut);
@@ -156,8 +156,8 @@ class MoveUnusedImagesCommandTest extends TestCase
         $entityFilterServiceStub = $this->createStub(ImageEntityFilterServiceInterface::class);
         $entityFilterServiceStub->method('filterEntitiesByName')->willReturn([$entityStub]);
 
-        $formatterMock = $this->createStub(MessageFormatterServiceInterface::class);
-        $formatterMock
+        $formatterStub = $this->createStub(MessageFormatterServiceInterface::class);
+        $formatterStub
             ->method('formatError')
             ->willReturnCallback(function ($message, ...$args) {
                 return sprintf('<error>' . $message . '</error>', ...$args);
@@ -173,7 +173,7 @@ class MoveUnusedImagesCommandTest extends TestCase
             entities: [$entityStub],
             imageCheckerService: $imageCheckerServiceStub,
             imageEntityFilter: $entityFilterServiceStub,
-            messageFormatter: $formatterMock,
+            messageFormatter: $formatterStub,
             logger: $loggerMock
         );
 
@@ -205,13 +205,13 @@ class MoveUnusedImagesCommandTest extends TestCase
             ->method('error')
             ->with(self::stringContains('Check error log for details'));
 
-        $entityFilterServiceSpy = $this->createStub(ImageEntityFilterServiceInterface::class);
-        $entityFilterServiceSpy
+        $entityFilterServiceStub = $this->createStub(ImageEntityFilterServiceInterface::class);
+        $entityFilterServiceStub
             ->method('filterEntitiesByName')
             ->willReturn([$entityStub]);
 
-        $formatterMock = $this->createStub(MessageFormatterServiceInterface::class);
-        $formatterMock
+        $formatterStub = $this->createStub(MessageFormatterServiceInterface::class);
+        $formatterStub
             ->method('formatError')
             ->willReturnCallback(function ($message, ...$args) {
                 return sprintf('<comment>' . $message . '</comment>', ...$args);
@@ -221,8 +221,8 @@ class MoveUnusedImagesCommandTest extends TestCase
             entities: [$entityStub],
             imageCheckerService: $imageCheckerServiceStub,
             imageManagerService: $imageManagerServiceStub,
-            imageEntityFilter: $entityFilterServiceSpy,
-            messageFormatter: $formatterMock,
+            imageEntityFilter: $entityFilterServiceStub,
+            messageFormatter: $formatterStub,
             logger: $loggerMock,
         );
 

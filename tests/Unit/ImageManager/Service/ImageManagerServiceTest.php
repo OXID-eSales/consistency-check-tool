@@ -23,8 +23,8 @@ class ImageManagerServiceTest extends TestCase
     #[Test]
     public function itPerformsDryRunMoveSuccessfully(): void
     {
-        $imageCollectionSpy = $this->createStub(ImageCollectionInterface::class);
-        $imageCollectionSpy
+        $imageCollectionStub = $this->createStub(ImageCollectionInterface::class);
+        $imageCollectionStub
             ->method('getAll')
             ->willReturn([
                 uniqid() => $this->createImageStub()
@@ -48,7 +48,7 @@ class ImageManagerServiceTest extends TestCase
             imageHandler: $imageHandlerSpy
         );
 
-        $sut->moveImages($imageCollectionSpy, uniqid(), true);
+        $sut->moveImages($imageCollectionStub, uniqid(), true);
 
         $this->assertTrue(true);
     }
@@ -56,8 +56,8 @@ class ImageManagerServiceTest extends TestCase
     #[Test]
     public function itPerformsDryRunDeleteSuccessfully(): void
     {
-        $imageCollectionSpy = $this->createStub(ImageCollectionInterface::class);
-        $imageCollectionSpy
+        $imageCollectionStub = $this->createStub(ImageCollectionInterface::class);
+        $imageCollectionStub
             ->method('getAll')
             ->willReturn([
                 uniqid() => $this->createImageStub()
@@ -78,7 +78,7 @@ class ImageManagerServiceTest extends TestCase
             imageHandler: $imageHandlerSpy
         );
 
-        $sut->deleteImages($imageCollectionSpy, true);
+        $sut->deleteImages($imageCollectionStub, true);
 
         $this->assertTrue(true);
     }
@@ -180,8 +180,8 @@ class ImageManagerServiceTest extends TestCase
                 uniqid() => $imageStub
             ]);
 
-        $imageHandlerSpy = $this->createStub(ImageHandlerInterface::class);
-        $imageHandlerSpy->method('copy')
+        $imageHandlerStub = $this->createStub(ImageHandlerInterface::class);
+        $imageHandlerStub->method('copy')
             ->willThrowException(new \Exception());
 
         $loggerSpy = $this->createMock(PsrLoggerInterface::class);
@@ -191,7 +191,7 @@ class ImageManagerServiceTest extends TestCase
 
         $sut = $this->getSut(
             logger: $loggerSpy,
-            imageHandler: $imageHandlerSpy
+            imageHandler: $imageHandlerStub
         );
 
         $movedCount = $sut->moveImages(images: $imageCollectionStub, destination: uniqid());

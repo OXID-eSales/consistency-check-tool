@@ -35,11 +35,11 @@ final class ImageUsageCheckerTest extends TestCase
     #[Test]
     public function itReturnsFalseIfImageIsNotInCollection(): void
     {
-        $image = $this->createStub(ImageDataTypeInterface::class);
-        $collection = $this->createMock(ImageCollectionInterface::class);
-        $collection->expects($this->once())->method('contains')->with($image)->willReturn(false);
+        $imageDataTypeStub = $this->createStub(ImageDataTypeInterface::class);
+        $imageCollectionMock = $this->createMock(ImageCollectionInterface::class);
+        $imageCollectionMock->expects($this->once())->method('contains')->with($imageDataTypeStub)->willReturn(false);
 
         $sut = new ImageUsageChecker();
-        $this->assertFalse($sut->isUsed($image, $collection));
+        $this->assertFalse($sut->isUsed($imageDataTypeStub, $imageCollectionMock));
     }
 }

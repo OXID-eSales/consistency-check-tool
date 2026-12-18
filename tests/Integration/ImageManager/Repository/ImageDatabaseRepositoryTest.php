@@ -41,8 +41,8 @@ class ImageDatabaseRepositoryTest extends IntegrationTestCase
 
         $image1Stub = $this->createStub(ImageDataTypeInterface::class);
         $image2Stub = $this->createStub(ImageDataTypeInterface::class);
-        $imageDataTypeFactoryMock = $this->createStub(ImageDataTypeFactoryInterface::class);
-        $imageDataTypeFactoryMock
+        $imageDataTypeFactoryStub = $this->createStub(ImageDataTypeFactoryInterface::class);
+        $imageDataTypeFactoryStub
             ->method('createFromFileDetails')
             ->willReturnMap([
                 [$fieldName, $image1, $directoryPath, $image1Stub],
@@ -59,7 +59,7 @@ class ImageDatabaseRepositoryTest extends IntegrationTestCase
 
         $sut = $this->getSut(
             queryBuilderFactory: $queryBuilderFactory,
-            imageDataTypeFactory: $imageDataTypeFactoryMock,
+            imageDataTypeFactory: $imageDataTypeFactoryStub,
             imageCollectionFactory: $imageCollectionFactoryStub,
         );
 

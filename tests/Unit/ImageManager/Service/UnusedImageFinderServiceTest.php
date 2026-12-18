@@ -45,18 +45,18 @@ class UnusedImageFinderServiceTest extends TestCase
             ->willReturn($directoryImages);
 
         $addedImages = [];
-        $unusedImagesMock = $this->createStub(ImageCollectionInterface::class);
+        $unusedImagesStub = $this->createStub(ImageCollectionInterface::class);
 
-        $unusedImagesMock
+        $unusedImagesStub
             ->method('add')
             ->willReturnCallback(function ($image) use (&$addedImages) {
                 $addedImages[] = $image;
             });
 
-        $imageCollectionFactoryMock = $this->createStub(ImageCollectionFactoryInterface::class);
-        $imageCollectionFactoryMock
+        $imageCollectionFactoryStub = $this->createStub(ImageCollectionFactoryInterface::class);
+        $imageCollectionFactoryStub
             ->method('create')
-            ->willReturn($unusedImagesMock);
+            ->willReturn($unusedImagesStub);
 
         $imageUsageCheckerStub = $this->createStub(ImageUsageCheckerInterface::class);
         $imageUsageCheckerStub->method('isUsed')
@@ -65,14 +65,14 @@ class UnusedImageFinderServiceTest extends TestCase
         $sut = $this->getSut(
             imageDatabaseRepository: $databaseRepositoryStub,
             imageDirectoryRepository: $imageDirectoryRepositoryStub,
-            imageCollectionFactory: $imageCollectionFactoryMock,
+            imageCollectionFactory: $imageCollectionFactoryStub,
             imageUsageChecker: $imageUsageCheckerStub,
         );
 
         $entityStub = $this->createStub(ImageEntityInterface::class);
         $result = $sut->getUnusedImages($entityStub);
 
-        $this->assertSame($unusedImagesMock, $result);
+        $this->assertSame($unusedImagesStub, $result);
         $this->assertCount(1, $addedImages);
         $this->assertSame($directoryImage3, $addedImages[0]);
     }
@@ -98,8 +98,8 @@ class UnusedImageFinderServiceTest extends TestCase
 
         $emptyCollectionMock = $this->createImageCollection([]);
 
-        $imageCollectionFactoryMock = $this->createStub(ImageCollectionFactoryInterface::class);
-        $imageCollectionFactoryMock
+        $imageCollectionFactoryStub = $this->createStub(ImageCollectionFactoryInterface::class);
+        $imageCollectionFactoryStub
             ->method('create')
             ->willReturn($emptyCollectionMock);
 
@@ -109,7 +109,7 @@ class UnusedImageFinderServiceTest extends TestCase
         $sut = $this->getSut(
             imageDatabaseRepository: $databaseRepositoryStub,
             imageDirectoryRepository: $imageDirectoryRepositoryStub,
-            imageCollectionFactory: $imageCollectionFactoryMock,
+            imageCollectionFactory: $imageCollectionFactoryStub,
             imageUsageChecker: $imageUsageCheckerStub,
         );
 

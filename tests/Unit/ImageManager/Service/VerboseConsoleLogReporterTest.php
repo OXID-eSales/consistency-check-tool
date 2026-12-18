@@ -42,13 +42,13 @@ final class VerboseConsoleLogReporterTest extends TestCase
         $logReaderStub = $this->createStub(LogReaderInterface::class);
         $logReaderStub->method('readLines')->willReturn([]);
 
-        $formatterMock = $this->createStub(MessageFormatterServiceInterface::class);
-        $formatterMock->method('formatInfo')->willReturnCallback(fn($msg) => "[INFO] $msg");
-        $formatterMock->method('formatComment')->willReturnCallback(fn($msg) => "[COMMENT] $msg");
+        $formatterStub = $this->createStub(MessageFormatterServiceInterface::class);
+        $formatterStub->method('formatInfo')->willReturnCallback(fn($msg) => "[INFO] $msg");
+        $formatterStub->method('formatComment')->willReturnCallback(fn($msg) => "[COMMENT] $msg");
 
         $output = new BufferedOutput(OutputInterface::VERBOSITY_VERBOSE);
 
-        $sut = new VerboseConsoleLogReporter($logReaderStub, $formatterMock);
+        $sut = new VerboseConsoleLogReporter($logReaderStub, $formatterStub);
         $sut->after($output);
 
         $text = $output->fetch();
@@ -66,12 +66,12 @@ final class VerboseConsoleLogReporterTest extends TestCase
             $expectedLine2 = uniqid(),
         ]);
 
-        $formatterMock = $this->createStub(MessageFormatterServiceInterface::class);
-        $formatterMock->method('formatInfo')->willReturnCallback(fn($msg) => "[INFO] $msg");
+        $formatterStub = $this->createStub(MessageFormatterServiceInterface::class);
+        $formatterStub->method('formatInfo')->willReturnCallback(fn($msg) => "[INFO] $msg");
 
         $output = new BufferedOutput(OutputInterface::VERBOSITY_VERBOSE);
 
-        $sut = new VerboseConsoleLogReporter($logReaderStub, $formatterMock);
+        $sut = new VerboseConsoleLogReporter($logReaderStub, $formatterStub);
         $sut->after($output);
 
         $text = $output->fetch();

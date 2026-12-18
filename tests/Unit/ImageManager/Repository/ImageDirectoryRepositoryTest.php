@@ -50,11 +50,11 @@ class ImageDirectoryRepositoryTest extends TestCase
             ->method('createFromFileDetails')
             ->willReturnCallback(function ($fieldName, $fileName, $path) use (&$createdImages) {
                 $createdImages[] = [$fieldName, $fileName, $path];
-                $mockImage = $this->createStub(ImageDataTypeInterface::class);
-                $mockImage->method('getFieldName')->willReturn($fieldName);
-                $mockImage->method('getImageName')->willReturn($fileName);
-                $mockImage->method('getDirectory')->willReturn($path);
-                return $mockImage;
+                $imageStub = $this->createStub(ImageDataTypeInterface::class);
+                $imageStub->method('getFieldName')->willReturn($fieldName);
+                $imageStub->method('getImageName')->willReturn($fileName);
+                $imageStub->method('getDirectory')->willReturn($path);
+                return $imageStub;
             });
 
         $sut = $this->getSut(

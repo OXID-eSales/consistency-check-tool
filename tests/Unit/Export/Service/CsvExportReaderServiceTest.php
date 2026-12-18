@@ -34,13 +34,13 @@ final class CsvExportReaderServiceTest extends TestCase
 
         $dtoStub = $this->createStub(ExportableDtoInterface::class);
 
-        $dtoFactoryStub = $this->createMock(DtoFactoryInterface::class);
-        $dtoFactoryStub->expects($this->exactly(count($readerIterator)))
+        $dtoFactoryMock = $this->createMock(DtoFactoryInterface::class);
+        $dtoFactoryMock->expects($this->exactly(count($readerIterator)))
             ->method('createFromArray')->with($csvRecord)->willReturn($dtoStub);
 
         $configurationStub = $this->createConfiguredStub(ExportReaderConfigurationInterface::class, [
             'getFilePath' => $filePath,
-            'getDtoFactory' => $dtoFactoryStub,
+            'getDtoFactory' => $dtoFactoryMock,
         ]);
 
         $readerMock = $this->createMock(Reader::class);
@@ -85,21 +85,21 @@ final class CsvExportReaderServiceTest extends TestCase
             'getDtoFactory' => $this->createStub(DtoFactoryInterface::class),
         ]);
 
-        $readerFactoryStub = $this->createMock(CsvReaderFactoryInterface::class);
-        $readerFactoryStub->expects($this->once())
+        $readerFactoryMock = $this->createMock(CsvReaderFactoryInterface::class);
+        $readerFactoryMock->expects($this->once())
             ->method('create')
             ->with($absolutePath)
             ->willThrowException($exception);
 
-        $pathResolverStub = $this->createMock(PathResolverInterface::class);
-        $pathResolverStub->expects($this->once())
+        $pathResolverMock = $this->createMock(PathResolverInterface::class);
+        $pathResolverMock->expects($this->once())
             ->method('getAbsolutePath')
             ->with($filePath)
             ->willReturn($absolutePath);
 
         $sut = $this->getSut(
-            pathResolver: $pathResolverStub,
-            readerFactory: $readerFactoryStub
+            pathResolver: $pathResolverMock,
+            readerFactory: $readerFactoryMock
         );
 
         $this->expectException(CsvReadException::class);
